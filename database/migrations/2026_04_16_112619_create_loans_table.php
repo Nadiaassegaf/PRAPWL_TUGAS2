@@ -6,28 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('loans', function (Blueprint $table) {
-            $table->id();
-             // foreign key ke users
-        $table->foreignId('user_id')
-              ->constrained('users')
-              ->cascadeOnDelete();
 
-        $table->date('loan_at');
-        $table->date('return_at');
+            $table->id(); // PRIMARY KEY loans
+
+            $table->string('user_npm'); // FK ke users.npm
+
+            $table->date('loan_at');
+            $table->date('return_at')->nullable();
 
             $table->timestamps();
+
+            $table->foreign('user_npm')
+                  ->references('npm')
+                  ->on('users')
+                  ->onDelete('cascade');
+
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('loans');

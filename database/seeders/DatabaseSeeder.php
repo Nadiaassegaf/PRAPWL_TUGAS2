@@ -18,6 +18,9 @@ class DatabaseSeeder extends Seeder
     $this->call([
         UserSeeder::class,
         CategorySeeder::class,
+        BookshelfSeeder::class,
+        BookSeeder::class,
+        LoanSeeder::class, // tambahkan ini
     ]);
 }
 }
